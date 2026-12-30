@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
-import { RegistrationForm } from './registration-form/registration-form';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [RegistrationForm],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

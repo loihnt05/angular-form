@@ -1,0 +1,62 @@
+<section class="form-card" aria-labelledby="reactive-register-heading">
+  <header class="form-header">
+    <h1 id="reactive-register-heading">Register (Reactive Forms)</h1>
+    <p class="form-subtitle">FormGroup &amp; FormControl kết nối trực tiếp TypeScript và HTML.</p>
+  </header>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+    <div class="form-group">
+      <label for="reactiveFullName">Full name</label>
+      <input
+        id="reactiveFullName"
+        type="text"
+        formControlName="fullName"
+        placeholder="Enter your full name"
+        autocomplete="name"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="reactiveEmail">Email</label>
+      <input
+        id="reactiveEmail"
+        type="email"
+        formControlName="email"
+        placeholder="you@example.com"
+        autocomplete="email"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="reactivePassword">Password</label>
+      <input
+        id="reactivePassword"
+        type="password"
+        formControlName="password"
+        placeholder="Enter your password"
+        autocomplete="new-password"
+      />
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Register</button>
+      <button type="button" class="btn btn-secondary" (click)="setTestEmail()">
+        Set Test Email
+      </button>
+    </div>
+  </form>
+
+  <div class="debug-panel">
+    <div class="debug-block">
+      <h2>Live <code>registerForm.value</code></h2>
+      <pre>{{ registerForm.value | json }}</pre>
+    </div>
+
+    @if (submittedValue) {
+      <div class="debug-block submitted">
+        <h2>Submitted Value (logged to console)</h2>
+        <pre>{{ submittedValue | json }}</pre>
+      </div>
+    }
+  </div>
+</section>
