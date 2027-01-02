@@ -1,0 +1,259 @@
+<section class="form-card" aria-labelledby="td-register-heading">
+  <header class="form-header">
+    <h1 id="td-register-heading">Registration Form (Template-driven)</h1>
+    <p class="form-subtitle">
+      Xây dựng với <code>FormsModule</code>, <code>NgForm</code>, <code>NgModel</code>,
+      <code>ngModelGroup</code> và Custom Validator Directive.
+    </p>
+  </header>
+
+  <form
+    #registrationForm="ngForm"
+    (ngSubmit)="onSubmit(registrationForm)"
+    novalidate
+    class="registration-form"
+  >
+    <fieldset
+      ngModelGroup="personalInfo"
+      #personalInfo="ngModelGroup"
+      class="group-section"
+      [class.group-invalid]="personalInfo.invalid && (personalInfo.touched || registrationForm.submitted)"
+    >
+      <legend class="group-legend">
+        <span>Personal Information</span>
+        <span
+          class="status-pill"
+          [class.valid]="personalInfo.valid"
+          [class.invalid]="personalInfo.invalid && (personalInfo.touched || registrationForm.submitted)"
+        >
+          {{ personalInfo.valid ? 'Valid' : 'Incomplete' }}
+        </span>
+      </legend>
+
+      <div class="form-group">
+        <label for="tdFullName">
+          Full Name <span class="required-mark" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="tdFullName"
+          name="fullName"
+          type="text"
+          [(ngModel)]="model.personalInfo.fullName"
+          required
+          minlength="3"
+          #fullName="ngModel"
+          placeholder="Enter your full name"
+          autocomplete="name"
+        />
+        @if (fullName.invalid && (fullName.touched || fullName.dirty || registrationForm.submitted)) {
+          <div class="error-list" role="alert">
+            @if (fullName.errors?.['required']) {
+              <p class="error-message">Full Name is required.</p>
+            }
+            @if (fullName.errors?.['minlength']) {
+              <p class="error-message">
+                Full Name must be at least
+                {{ fullName.errors?.['minlength'].requiredLength }} characters.
+              </p>
+            }
+          </div>
+        }
+      </div>
+
+      <fieldset class="form-group radio-fieldset">
+        <legend>
+          Gender <span class="required-mark" aria-hidden="true">*</span>
+        </legend>
+        <div class="radio-group">
+          @for (option of genderOptions; track option.value) {
+            <div class="radio-option">
+              <input
+                [id]="'tdGender-' + option.value"
+                name="gender"
+                type="radio"
+                [value]="option.value"
+                [(ngModel)]="model.personalInfo.gender"
+                required
+              />
+              <label [for]="'tdGender-' + option.value">{{ option.label }}</label>
+            </div>
+          }
+        </div>
+        @let genderCtrl = personalInfo.control?.get('gender');
+        @if (
+          genderCtrl?.invalid &&
+          (genderCtrl?.touched || genderCtrl?.dirty || registrationForm.submitted)
+        ) {
+          <div class="error-list" role="alert">
+            @if (genderCtrl?.errors?.['required']) {
+              <p class="error-message">Gender is required.</p>
+            }
+          </div>
+        }
+      </fieldset>
+
+      <div class="form-group">
+        <label for="tdDateOfBirth">
+          Date of Birth <span class="required-mark" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="tdDateOfBirth"
+          name="dateOfBirth"
+          type="date"
+          [(ngModel)]="model.personalInfo.dateOfBirth"
+          required
+          #dateOfBirth="ngModel"
+        />
+        @if (
+          dateOfBirth.invalid &&
+          (dateOfBirth.touched || dateOfBirth.dirty || registrationForm.submitted)
+        ) {
+          <div class="error-list" role="alert">
+            @if (dateOfBirth.errors?.['required']) {
+              <p class="error-message">Date of Birth is required.</p>
+            }
+          </div>
+        }
+      </div>
+    </fieldset>
+
+    <div class="form-group">
+      <label for="tdEmail">
+        Email <span class="required-mark" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="tdEmail"
+        name="email"
+        type="email"
+        [(ngModel)]="model.email"
+        required
+        email
+        #email="ngModel"
+        placeholder="you@example.com"
+        autocomplete="email"
+      />
+      @if (email.invalid && (email.touched || email.dirty || registrationForm.submitted)) {
+        <div class="error-list" role="alert">
+          @if (email.errors?.['required']) {
+            <p class="error-message">Email is required.</p>
+          }
+          @if (email.errors?.['email']) {
+            <p class="error-message">Please enter a valid email address.</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="tdPassword">
+        Password <span class="required-mark" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="tdPassword"
+        name="password"
+        type="password"
+        [(ngModel)]="model.password"
+        required
+        minlength="8"
+        #password="ngModel"
+        placeholder="Minimum 8 characters"
+        autocomplete="new-password"
+      />
+      @if (password.invalid && (password.touched || password.dirty || registrationForm.submitted)) {
+        <div class="error-list" role="alert">
+          @if (password.errors?.['required']) {
+            <p class="error-message">Password is required.</p>
+          }
+          @if (password.errors?.['minlength']) {
+            <p class="error-message">
+              Password must be at least
+              {{ password.errors?.['minlength'].requiredLength }} characters.
+            </p>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="tdConfirmPassword">
+        Confirm Password <span class="required-mark" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="tdConfirmPassword"
+        name="confirmPassword"
+        type="password"
+        [(ngModel)]="model.confirmPassword"
+        required
+        [appPasswordMatch]="model.password"
+        #confirmPassword="ngModel"
+        placeholder="Re-enter your password"
+        autocomplete="new-password"
+      />
+      @if (
+        confirmPassword.invalid &&
+        (confirmPassword.touched || confirmPassword.dirty || registrationForm.submitted)
+      ) {
+        <div class="error-list" role="alert">
+          @if (confirmPassword.errors?.['required']) {
+            <p class="error-message">Confirm Password is required.</p>
+          }
+          @if (confirmPassword.errors?.['passwordMismatch']) {
+            <p class="error-message">Confirm Password must match Password.</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="form-group checkbox-group">
+      <label class="checkbox-label" for="tdTerms">
+        <input
+          id="tdTerms"
+          name="terms"
+          type="checkbox"
+          [(ngModel)]="model.terms"
+          required
+          #terms="ngModel"
+        />
+        <span>
+          I agree to the Terms and Conditions
+          <span class="required-mark" aria-hidden="true">*</span>
+        </span>
+      </label>
+      @if (terms.invalid && (terms.touched || terms.dirty || registrationForm.submitted)) {
+        <div class="error-list" role="alert">
+          @if (terms.errors?.['required']) {
+            <p class="error-message">You must accept the Terms and Conditions.</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="registrationForm.invalid">
+        Register
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="onReset(registrationForm)">
+        Reset
+      </button>
+    </div>
+  </form>
+
+  <div class="debug-panel">
+    <div class="debug-block">
+      <h2>
+        Live <code>registrationForm.value</code>
+        <span class="form-status" [class.valid]="registrationForm.valid">
+          ({{ registrationForm.valid ? 'VALID' : 'INVALID' }})
+        </span>
+      </h2>
+      <pre>{{ registrationForm.value | json }}</pre>
+    </div>
+
+    @if (submittedData) {
+      <div class="debug-block submitted" role="status">
+        <h2>Registration Successful!</h2>
+        <pre>{{ submittedData | json }}</pre>
+      </div>
+    }
+  </div>
+</section>

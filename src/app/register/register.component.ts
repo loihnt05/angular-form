@@ -1,6 +1,6 @@
 import { JsonPipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormArray, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-register',
@@ -14,9 +14,22 @@ export class RegisterComponent {
     fullName: new FormControl(''),
     email: new FormControl(''),
     password: new FormControl(''),
+    skills: new FormArray([new FormControl('')]),
   });
 
   submittedValue: typeof this.registerForm.value | null = null;
+
+  get skills(): FormArray<FormControl<string | null>> {
+    return this.registerForm.controls.skills;
+  }
+
+  addSkill(): void {
+    this.skills.push(new FormControl(''));
+  }
+
+  removeSkill(index: number): void {
+    this.skills.removeAt(index);
+  }
 
   onSubmit(): void {
     console.log(this.registerForm.value);

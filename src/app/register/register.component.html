@@ -1,7 +1,9 @@
 <section class="form-card" aria-labelledby="reactive-register-heading">
   <header class="form-header">
     <h1 id="reactive-register-heading">Register (Reactive Forms)</h1>
-    <p class="form-subtitle">FormGroup &amp; FormControl kết nối trực tiếp TypeScript và HTML.</p>
+    <p class="form-subtitle">
+      FormGroup, FormControl &amp; FormArray kết nối trực tiếp TypeScript và HTML.
+    </p>
   </header>
 
   <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
@@ -36,6 +38,37 @@
         placeholder="Enter your password"
         autocomplete="new-password"
       />
+    </div>
+
+    <div class="form-group" formArrayName="skills">
+      <div class="array-header">
+        <span class="array-label">Skills ({{ skills.length }})</span>
+        <button type="button" class="btn-add" (click)="addSkill()">+ Add skill</button>
+      </div>
+
+      <div class="array-list">
+        @for (skill of skills.controls; track skill; let i = $index) {
+          <div class="array-row">
+            <input
+              [id]="'skill-' + i"
+              type="text"
+              [formControlName]="i"
+              [placeholder]="'Skill #' + (i + 1) + ' (e.g. Angular, TypeScript)'"
+              [attr.aria-label]="'Skill ' + (i + 1)"
+            />
+            <button
+              type="button"
+              class="btn-remove"
+              (click)="removeSkill(i)"
+              [attr.aria-label]="'Remove skill ' + (i + 1)"
+            >
+              Remove
+            </button>
+          </div>
+        } @empty {
+          <p class="array-empty">No skills yet. Click "+ Add skill" to add one.</p>
+        }
+      </div>
     </div>
 
     <div class="form-actions">
